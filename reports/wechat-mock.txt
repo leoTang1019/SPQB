@@ -1,0 +1,1 @@
+PASS · WeChat bundle with mock wx callbacks, music switching and interruption, art paths, drag reversal, cancellation, hide/show pause

@@ -1,0 +1,6 @@
+
+> shuibo-qibing@0.1.0 web
+> node tests/web.mjs && node tests/scenes.mjs
+
+PASS · menu and battle music playback, mute persistence, two-finger steering, cancel, scrolling road, touch navigation, pause/exit, summon deduplication, keyboard victory, first clear, training after reload, wide-screen mapping
+PASS · formation, duel telegraph, contested lamp, snow inn, outpost, rock warning and final road render fixtures

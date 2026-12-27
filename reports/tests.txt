@@ -1,0 +1,73 @@
+
+> shuibo-qibing@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ all units have distinct character art and clipped portraits (13.7589ms)
+✔ animation, facing and team state are independent and reproducible (3.8447ms)
+✔ both hands stay on the boatman paddle throughout the stroke (0.9281ms)
+✔ 开局两种路线，招将和气力独立 (6.3195ms)
+✔ 副将不可复制，阵亡后需重新花粮 (6.2397ms)
+✔ 满员不扣粮，满星没有士兵时不会浪费 (0.4513ms)
+✔ 多名长枪手对一次冲锋仅记一格，范围外不触发 (0.2709ms)
+✔ 单挑必须招架三次，失败和胜利后冻结操作 (0.9061ms)
+✔ 15 关和存档，首通只给一次，训练可退款，损坏存档恢复 (1.6265ms)
+✔ 被动等待不能通过守旗战 (3.8367ms)
+✔ 普攻期间可以招架，武艺动作结束前不能招架 (1.0048ms)
+✔ 雪路按住前进仍受活敌阻挡，退离蓄力范围取消重击 (1.7723ms)
+✔ 伏击队无人接近不会隔空重击，攻击者战死立即取消 (1.4211ms)
+✔ 守将的重击被武艺打断后仍会再出招 (1.2207ms)
+✔ 单挑按白闪预告招架，无需直接调用重击结算 (0.6455ms)
+✔ 雪路跨越五段，空挥不扣气，打断蓄力可过关，只按前进会落败 (10.3269ms)
+✔ 武艺与招架只接受最后 0.2 秒预输入，重复点按只结算一次 (0.3602ms)
+✔ 白闪窗口第一帧就按招架可以破势，单挑武艺不消耗气力 (0.2754ms)
+✔ 灯下守兵会中止瞄准，清场后须连续站稳三秒 (0.7297ms)
+✔ 芦荡双弓伏兵跟随船夫进度触发，一次过半程只出一组 (2.2646ms)
+✔ 断桥上回马枪后撤不会拉动镜头或把主将传回第一段 (0.4345ms)
+✔ 长图上过旧终点不结算，后续援军和击退使用实际战场坐标 (1.6349ms)
+✔ 守线落石提前两秒锁定落点，撤出范围可无伤避开 (0.3871ms)
+✔ 守营结束开放前进路线，战鼓生成在新终点 (0.1622ms)
+✔ 旧存档沿用静音偏好，新存档可以单独关闭音乐 (0.3379ms)
+▶ 新存档连续通关，合法练兵后重玩列传
+  ✔ 主线 1 (16.2539ms)
+  ✔ 主线 2 (16.3306ms)
+  ✔ 召将优先 3lin (21.8568ms)
+  ✔ 主线 3 (11.4407ms)
+  ✔ 召将优先 4lin (4.9518ms)
+  ✔ 召将优先 4zhu (7.0508ms)
+  ✔ 召将优先 4song (5.2328ms)
+  ✔ 主线 4 (2.1948ms)
+  ✔ 召将优先 5lin (23.0793ms)
+  ✔ 召将优先 5zhu (16.604ms)
+  ✔ 召将优先 5song (11.7381ms)
+  ✔ 主线 5 (9.8679ms)
+  ✔ 主线 6 (9.0141ms)
+  ✔ 主线 7 (19.3613ms)
+  ✔ 主线 8 (7.8748ms)
+  ✔ 主线 9 (10.5381ms)
+  ✔ 主线 10 (10.5154ms)
+  ✔ 主线 11 (11.3519ms)
+  ✔ 主线 12 (4.9696ms)
+  ✔ 主线 13 (6.8517ms)
+  ✔ 主线 14 (9.6422ms)
+  ✔ 主线 15 (7.984ms)
+  ✔ 列传 lin (1.8985ms)
+  ✔ 列传 zhu (10.0453ms)
+  ✔ 列传 song (9.0736ms)
+  ✔ 列传 du (2.9068ms)
+  ✔ 列传 ruan (8.2281ms)
+  ✔ 列传 wu (17.199ms)
+✔ 新存档连续通关，合法练兵后重玩列传 (301.4371ms)
+✔ 章回过场随关卡变化，破鼓阶段替换坚守文字 (11.3235ms)
+✔ biography opened through stage preparation returns to the map through camp (7.9315ms)
+✔ trial lineup changes reach stage 1-5 without changing or saving the campaign (5.0697ms)
+✔ failure HUD clamps hero health, fort durability, and escort health at zero (4.4512ms)
+✔ 滑动只接管方向区起手的触点，另一指可出兵，暂停清理预输入 (3.8866ms)
+✔ 冲锋来临时显示枪兵方位，靠近后更新为架枪就绪 (3.376ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 463.8716

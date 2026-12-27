@@ -1,0 +1,97 @@
+
+> shuibo-qibing@0.2.0 verify
+> npm run check && npm test && npm run balance && npm run build && npm run web && npm run wechat:smoke
+
+
+> shuibo-qibing@0.2.0 check
+> tsc --noEmit
+
+
+> shuibo-qibing@0.2.0 test
+> node --test tests/*.test.mjs
+
+✔ all units have distinct character art and clipped portraits (16.0622ms)
+✔ animation, facing and team state are independent and reproducible (3.6141ms)
+✔ both hands stay on the boatman paddle throughout the stroke (1.6908ms)
+✔ 粮草招兵、气力军械独立，失败输入不会扣除资源 (4.0111ms)
+✔ 30Hz 同种子按相同总时间推进得到相同战场 (2.3444ms)
+✔ 令旗让近处兵卒增伤，拉开距离后伤害恢复原值 (0.4601ms)
+✔ 崩山枪穿透多敌，透骨镖冻结一个敌人，回春针覆盖附近友军 (0.5816ms)
+✔ 聚义符仅转换普通敌兵，火攻令同时伤害一片敌人 (0.5164ms)
+✔ 首通将星三选一暂停模拟和操作，结算前不写入存档 (0.5968ms)
+✔ 护符调整上限与回复，宝鉴强化已装备护符 (0.4453ms)
+✔ 五门行动隔离，双方破门分别改动一格潮位 (0.6088ms)
+✔ 试炼须击退六十名敌兵，粮车须跟随和存活 (0.6231ms)
+✔ 营门破损后出首领，两阶段预警可以通过移动躲开 (2.3484ms)
+✔ 不干预或只向前走均不能通过首关，战果冻结输入 (3.3697ms)
+✔ 单个存档依序通过全部六关并承接将星、武器与兵种 (24.5088ms)
+✔ 火罐落点在出手时锁定，离开预警区可避开爆炸 (0.2308ms)
+✔ 试炼补给优先补足当前比例较低的资源，重开不保留 (0.1975ms)
+✔ 首通免费军械可以互换并移到空槽，加载存档后保留换槽结果 (6.0909ms)
+✔ 首通可购入第一枚护符，再装备、换槽、卸下或卖出 (2.9085ms)
+✔ 交易确认期间仅确认层可点击，陈旧确认无法重复扣款 (0.6584ms)
+✔ 铜钱不足和最后一件在装军械的出售只显示返回 (1.0194ms)
+✔ 练兵先展示花费与双属性增幅，达到五阶或未解锁无法训练 (4.9068ms)
+✔ 将星页显示全部签与已点亮阶位，切页不会改动存档 (1.18ms)
+✔ 库存有铜钱变动时，已打开的确认层重新验证交易 (0.9918ms)
+✔ 已拥有的九件物品与五个槽位在内容范围内均有触控区域 (1.5659ms)
+✔ defines the six campaign stages and their modes (1.7051ms)
+✔ defines unit and tool costs and twelve stars (0.3066ms)
+✔ creates a fresh save and round-trips it through restore (0.6611ms)
+✔ restore returns fresh defaults for corrupted saves and sanitizes fields (0.4621ms)
+✔ six sequential first clears award exact coins and unlock starter tools (0.3055ms)
+✔ settle rejects skipping, invalid attempts, and duplicate rewards (0.175ms)
+✔ equip swaps occupied slots and rejects invalid equipment (0.2081ms)
+✔ training deducts exact escalating costs and caps every unit at level five (1.1599ms)
+✔ purchases and sales enforce ownership, loadout, and exact gold changes (0.288ms)
+✔ new game startup draws home, starts on Enter, and saves (15.1498ms)
+✔ startup with progress opens the map and start refuses a locked index (0.2329ms)
+✔ map locks stages beyond cleared progress and explains why (0.9892ms)
+✔ pause hides battle controls and continue counts down before resuming (19.6159ms)
+✔ touch holds both directions, respects the last touch, drags, and cancels (0.6421ms)
+✔ movement hotkeys hold both directions, release independently, and honor speed (0.3374ms)
+✔ recruit hotkeys summon units and report cooldown, food, and capacity negatives (0.275ms)
+✔ skill and lane hotkeys cast loadout slots and report rejections (0.2475ms)
+✔ an appearing choice prompt freezes the battle and clears held controls (0.1842ms)
+✔ level-up hotkeys choose injected star ids and ignore invalid input (0.2639ms)
+✔ tapping a level-up card uses injected choices and dismisses controls (2.0103ms)
+✔ winning settles using injected b.time and never grants double rewards (0.3652ms)
+✔ failed saves submit a retry button and only clear pending after success (1.6993ms)
+✔ losing grants nothing and pressing retry starts and saves a fresh battle (3.4515ms)
+✔ menu controls, help, back navigation, and camp return paths work (0.9074ms)
+✔ idle updates, blocked pause, and final-chapter next are harmless boundaries (0.1413ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 50
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 288.2908
+
+> shuibo-qibing@0.2.0 balance
+> node scripts/balance.mjs
+
+关卡 | 主动胜场 | 挂机败场 | 只前进败场 | 用时范围 | 林冲剩余生命范围 | 目标
+雪夜野猪林 | 20/20 | 20/20 | 20/20 | 16.1秒–16.9秒 | 83%–91% | 营门攻破
+柴进庄外 | 20/20 | 20/20 | 20/20 | 17.8秒–19.4秒 | 86%–100% | 营门攻破
+天罡试炼 | 20/20 | 20/20 | 20/20 | 44.5秒–46.3秒 | 77%–100% | 60击退–60击退
+雪路断桥 | 20/20 | 20/20 | 20/20 | 25.4秒–27.4秒 | 94%–100% | 91%粮车–100%粮车
+五门守寨 | 20/20 | 20/20 | 20/20 | 24.2秒–33.8秒 | 100%–100% | 5道用兵–5道用兵
+火烧草料场 | 20/20 | 20/20 | 20/20 | 29.6秒–42.8秒 | 37%–100% | 2次预警–4次预警
+
+> shuibo-qibing@0.2.0 build
+> node scripts/build.mjs
+
+Web 4101 KiB, 微信资源 16 项
+
+> shuibo-qibing@0.2.0 web
+> node tests/web.mjs && node tests/scenes.mjs
+
+PASS · Chromium file:// · keyboard and multitouch, cancellation, music, first two stages, shop, training, equipment, reload and widescreen
+PASS · Six consecutive UI victories and combat renders in Chromium with an independent save
+
+> shuibo-qibing@0.2.0 wechat:smoke
+> node tests/wechat-smoke.mjs
+
+PASS · WeChat bundle startup, new UI audio mute/interruption, directional drawing and drag reversal, touch cancellation, hide/show pause, storage retries and old-save protection

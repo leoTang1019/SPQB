@@ -1,0 +1,127 @@
+
+> shuibo-qibing@0.3.0 verify
+> npm run check && npm test && npm run balance && npm run build && npm run web && npm run wechat:smoke
+
+
+> shuibo-qibing@0.3.0 check
+> tsc --noEmit
+
+
+> shuibo-qibing@0.3.0 test
+> node --test tests/*.test.mjs
+
+✔ all units have distinct character art and clipped portraits (24.3201ms)
+✔ animation, facing and team state are independent and reproducible (5.6264ms)
+✔ both hands stay on the boatman paddle throughout the stroke (2.3497ms)
+✔ 粮草招兵、气力军械独立，失败输入不会扣除资源 (6.9407ms)
+✔ 30Hz 同种子按相同总时间推进得到相同战场 (4.0723ms)
+✔ 令旗让近处兵卒增伤，拉开距离后伤害恢复原值 (0.5671ms)
+✔ 战线按关卡拉长，地面移动和军械共享远端边界 (1.3971ms)
+✔ 林冲在射程内依然只用军械打伤敌人 (0.6893ms)
+✔ 远征前队在指挥尽头等候，林冲跟进后继续推进 (4.2969ms)
+✔ 驿旗需要合兵驻守、可被敌人打断，重开回到本寨出兵 (3.8922ms)
+✔ 崩山枪穿透多敌，透骨镖冻结一个敌人，回春针覆盖附近友军 (0.7252ms)
+✔ 聚义符仅转换普通敌兵，火攻令同时伤害一片敌人 (0.7706ms)
+✔ 首通将星三选一暂停模拟和操作，结算前不写入存档 (0.8606ms)
+✔ 护符调整上限与回复，宝鉴强化已装备护符 (0.4619ms)
+✔ 五门行动隔离，双方破门分别改动一格潮位 (1.423ms)
+✔ 试炼须击退六十名敌兵，粮车须跟随和存活 (1.0869ms)
+✔ 营门破损后出首领，两阶段预警可以通过移动躲开 (4.1667ms)
+✔ 不干预或只向前走均不能通过首关，战果冻结输入 (8.7963ms)
+✔ 单个存档依序通过全部六关并承接将星、武器与兵种 (100.2519ms)
+✔ 火罐落点在出手时锁定，离开预警区可避开爆炸 (0.6363ms)
+✔ 试炼补给优先补足当前比例较低的资源，重开不保留 (0.3619ms)
+✔ 首通免费军械可以互换并移到空槽，加载存档后保留换槽结果 (7.6279ms)
+✔ 首通可购入第一枚护符，再装备、换槽、卸下或卖出 (5.0899ms)
+✔ 交易确认期间仅确认层可点击，陈旧确认无法重复扣款 (1.3697ms)
+✔ 铜钱不足和最后一件在装军械的出售只显示返回 (2.3215ms)
+✔ 练兵先展示花费与双属性增幅，达到五阶或未解锁无法训练 (6.8015ms)
+✔ 将星页显示全部签与已点亮阶位，切页不会改动存档 (1.0722ms)
+✔ 库存有铜钱变动时，已打开的确认层重新验证交易 (1.1059ms)
+✔ 已拥有的九件物品与五个槽位在内容范围内均有触控区域 (1.8054ms)
+✔ defines the six campaign stages and their modes (1.7409ms)
+✔ defines unit and tool costs and twelve stars (0.3698ms)
+✔ creates a fresh save and round-trips it through restore (0.6991ms)
+✔ restore returns fresh defaults for corrupted saves and sanitizes fields (0.463ms)
+✔ six sequential first clears award exact coins and unlock starter tools (0.3157ms)
+✔ settle rejects skipping, invalid attempts, and duplicate rewards (0.1965ms)
+✔ equip swaps occupied slots and rejects invalid equipment (1.706ms)
+✔ training deducts exact escalating costs and caps every unit at level five (0.3521ms)
+✔ purchases and sales enforce ownership, loadout, and exact gold changes (0.3586ms)
+✔ six map boundaries and reset (1.7392ms)
+✔ drag ownership and edge clamping (0.299ms)
+✔ follow uses dt and mild snaps to clamped targets (0.3284ms)
+✔ releasing restores follow (0.2358ms)
+✔ migrates a legacy version 2 save and roundtrips it (1.8854ms)
+✔ hard mode is limited to cleared stages (0.8004ms)
+✔ hard retry preserves difficulty (0.3124ms)
+✔ hard win changes only hardBest, not ordinary records or rewards (0.3882ms)
+✔ new game startup draws home, starts on Enter, and saves (25.0435ms)
+✔ startup with progress opens the map and start refuses a locked index (0.2881ms)
+✔ map locks stages beyond cleared progress and explains why (1.0207ms)
+✔ pause hides battle controls and continue counts down before resuming (28.5972ms)
+✔ touch holds both directions, respects the last touch, drags, and cancels (1.0027ms)
+✔ movement hotkeys hold both directions, release independently, and honor speed (0.3982ms)
+✔ recruit hotkeys summon units and report cooldown, food, and capacity negatives (0.3665ms)
+✔ skill and lane hotkeys cast loadout slots and report rejections (0.3373ms)
+✔ an appearing choice prompt freezes the battle and clears held controls (0.2457ms)
+✔ level-up hotkeys choose injected star ids and ignore invalid input (0.3524ms)
+✔ tapping a level-up card uses injected choices and dismisses controls (5.7814ms)
+✔ winning settles using injected b.time and never grants double rewards (0.832ms)
+✔ failed saves submit a retry button and only clear pending after success (2.3948ms)
+✔ losing grants nothing and pressing retry starts and saves a fresh battle (7.8463ms)
+✔ menu controls, help, back navigation, and camp return paths work (0.8237ms)
+✔ idle updates, blocked pause, and final-chapter next are harmless boundaries (0.1139ms)
+ℹ tests 62
+ℹ suites 0
+ℹ pass 62
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 368.831
+
+> shuibo-qibing@0.3.0 balance
+> node scripts/balance.mjs
+
+关卡 | 主动首战 | 主动含重试 | 刀兵＋前进＋军械 | 刀兵＋前进 | 主动无军械 | 只招刀兵 | 只前进 | 挂机 | 用时范围（中位） | 林冲剩余生命 | 目标
+雪夜野猪林 | 20/20 | 20/20 | 0/20 | 0/20 | 20/20 | 0/20 | 0/20 | 0/20 | 54.9秒–59.3秒（57.1秒） | 100%–100% | 营门攻破
+柴进庄外 | 20/20 | 20/20 | 0/20 | 0/20 | 20/20 | 0/20 | 0/20 | 0/20 | 74.9秒–81.4秒（78.5秒） | 80%–100% | 营门攻破
+天罡试炼 | 20/20 | 20/20 | 18/20 | 0/20 | 0/20 | 0/20 | 0/20 | 0/20 | 41.3秒–43.7秒（42.4秒） | 78%–100% | 60击退–60击退
+雪路断桥 | 20/20 | 20/20 | 0/20 | 0/20 | 20/20 | 0/20 | 0/20 | 0/20 | 91.1秒–91.1秒（91.1秒） | 94%–100% | 96%粮车–96%粮车
+五门守寨 | 20/20 | 20/20 | 0/20 | 0/20 | 9/20 | 0/20 | 0/20 | 0/20 | 25.3秒–60.9秒（33.4秒） | 98%–100% | 5道用兵–5道用兵
+火烧草料场 | 20/20 | 20/20 | 0/20 | 0/20 | 1/20 | 0/20 | 0/20 | 0/20 | 88.8秒–118.2秒（98.4秒） | 59%–100% | 2次预警–8次预警
+
+通关后以五阶兵重玩 | 原地只招短刀步卒
+雪夜野猪林 | 0/20
+柴进庄外 | 0/20
+天罡试炼 | 0/20
+雪路断桥 | 0/20
+五门守寨 | 0/20
+火烧草料场 | 0/20
+
+险战 | 未练兵主动 | 训练刀弩并装两护符 | 同配装持续前进＋短刀＋军械 | 同配装主动无军械
+雪夜野猪林 | 20/20 | 20/20 | 5/20 | 20/20
+柴进庄外 | 20/20 | 20/20 | 0/20 | 20/20
+天罡试炼 | 20/20 | 20/20 | 18/20 | 17/20
+雪路断桥 | 20/20 | 20/20 | 0/20 | 20/20
+五门守寨 | 4/20 | 17/20 | 0/20 | 11/20
+火烧草料场 | 20/20 | 20/20 | 0/20 | 7/20
+
+> shuibo-qibing@0.3.0 build
+> node scripts/build.mjs
+
+Web 4118 KiB, 微信资源 16 项
+
+> shuibo-qibing@0.3.0 web
+> node tests/web.mjs && node tests/scenes.mjs
+
+{ stage: 1, pan: 2100, posts: 2, picks: 1, cleared: 1 }
+{ stage: 2, pan: 2940, posts: 3, picks: 2, cleared: 2 }
+PASS · Chromium file:// · keyboard and multitouch, cancellation, music, first two stages, shop, training, equipment, reload and widescreen
+PASS · Six consecutive UI victories and combat renders in Chromium with an independent save
+
+> shuibo-qibing@0.3.0 wechat:smoke
+> node tests/wechat-smoke.mjs
+
+PASS · WeChat bundle startup, new UI audio mute/interruption, directional drawing and drag reversal, touch cancellation, hide/show pause, storage retries and old-save protection
