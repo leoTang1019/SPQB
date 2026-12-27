@@ -2,3 +2,5 @@ node_modules/
 .superpowers/
 wechat/project.private.config.json
 reports/tmp/
+__pycache__/
+*.pyc
